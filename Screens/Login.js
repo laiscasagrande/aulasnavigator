@@ -1,71 +1,60 @@
+import {Text, View, StyleSheet, TextInput, Button} from 'react-native'
+import AsyncStorage from '@react-native-async-storage/async-storage'
 
-import { useEffect, useState } from "react";
-import { Button, StyleSheet, Text, TextInput, View } from "react-native";
-import AsyncStorage from "@react-native-async-storage/async-storage";
+import { useState, useEffect } from 'react'
 
-export default function Login() {
+export default function Login({navigation}) {
 
     const [nome, setNome] = useState('')
     const [senha, setSenha] = useState('')
-  
+    
 
-    //Salvar nosso objeto
+    //SALVAR NOSSO OBJETO 
     const salvarPessoa = async () => {
-        const pessoa = {
-            nome: nome,
-            senha: senha
+        const pessoa ={
+            nome : nome,
+            senha : senha
         }
         try {
-            const value = JSON.stringify(pessoa);
-            await AsyncStorage.setItem('@pessoa', value)
-            setNome('')
-            setSenha('')
-            alert('dados salvos')
-        } catch (e) {
+         const value = JSON.stringify(pessoa);
+         await AsyncStorage.setItem('@pessoa', value);
+         setNome('')
+         setSenha('')
+         navigation.navigate('Home')
+        }
+        catch(e) {
             console.log(e);
         }
     }
-
     
 
-    const removePessoa = async () => {
-        try{
-            await AsyncStorage.removeItem('@pessoa')
-            setNomeSalvo('')
-        } catch(e) {
-            console.log(e)
-        }
-    }
-
-    
-
-    return (
+    return(
         <View style={styles.container}>
             <Text>TELA NOVA LOGIN</Text>
             <TextInput
-                placeholder="Nome"
-                value={nome}
-                onChangeText={setNome}
+            placeholder='Nome'
+            value={nome}
+            onChangeText={setNome}
             />
             <TextInput
-                placeholder="Senha"
-                value={senha}
-                onChangeText={setSenha}
-                secureTextEntry={true}
+            placeholder='Senha'
+            value={senha}
+            onChangeText={setSenha}
+            secureTextEntry ={true}
             />
-            <Button title='Salvar dados' onPress={salvarPessoa} />
-            
-            <Button title='Remover dados' onPress={removePessoa}/>
-            <Text>
-                nome: {nomeSalvo?.nome}
-            </Text>
+            <Button
+            title='Salvar dados'
+            onPress={salvarPessoa}
+            />
         </View>
     )
 }
 
 const styles = StyleSheet.create({
-    container: {
-        flex: 1,
-        justifyContent: 'center'
+    container:{
+        flex: 1, 
+        justifyContent : 'center',
+        alignItems: 'center'
+
     }
 })

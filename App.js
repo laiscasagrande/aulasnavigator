@@ -3,6 +3,7 @@ import HomeScreen from './Screens/HomeScreen';
 import DetailsScreen from './Screens/Details';
 import Login from './Screens/Login';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
+import Produtos from './Screens/Produto';
 
 export default function App() {
 
@@ -11,7 +12,8 @@ export default function App() {
 
   return (
     <NavigationContainer>
-      <Stack.Navigator initialRouteName="Login">
+      <Stack.Navigator initialRouteName="Produtos">
+        <Stack.Screen name='Produtos' component={Produtos}/>
         <Stack.Screen name='Login' component={Login}/>
         <Stack.Screen name='Detalhes' component={DetailsScreen}/>
         <Stack.Screen name='Home' component={HomeScreen}/>
