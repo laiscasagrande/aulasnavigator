@@ -20,7 +20,7 @@ export default function Login({navigation}) {
          await AsyncStorage.setItem('@pessoa', value);
          setNome('')
          setSenha('')
-         navigation.navigate('Home')
+         navigation.navigate('ExemploPermission')
         }
         catch(e) {
             console.log(e);
